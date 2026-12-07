@@ -1,0 +1,20 @@
+{
+  "blueprints": {
+    "/@1440x900": "docs/visual/01-hero-linha-desktop.png"
+  },
+  "credit": {
+    "text": "Desenvolvido por Douglas Borges - Smart Local",
+    "url": "https://smartlocal.com.br/"
+  },
+  "whatsapp": {
+    "phone": "5511978974661",
+    "message": "Olá! Conheci os capacetes Exper pelo site e gostaria de saber mais sobre as configurações disponíveis."
+  },
+  "assertions": [
+    {
+      "id": "hero",
+      "selector": "main h1",
+      "state": "visible"
+    }
+  ]
+}
