@@ -24,7 +24,7 @@ h2 { font-size: clamp(2.25rem, 4.45vw, 4.4rem); line-height: 1.01; text-wrap: in
 .site-nav-links { display: flex; align-items: center; justify-content: space-between; gap: clamp(.7rem, 1.4vw, 1.55rem); }
 .site-nav-links a { position: relative; min-height: 44px; display: grid; align-items: center; text-transform: uppercase; font-size: .735rem; letter-spacing: .12em; font-weight: 760; white-space: nowrap; }
 .site-nav-links a:hover { color: #ffb564; }
-.site-nav-links a:first-child::after { content: ''; position: absolute; inset: auto auto 3px 50%; width: 2.1rem; height: 2px; transform: translateX(-50%); background: var(--amber); }
+.site-nav-links a[aria-current="location"]::after { content: ''; position: absolute; inset: auto auto 3px 50%; width: 2.1rem; height: 2px; transform: translateX(-50%); background: var(--amber); }
 .site-header .header-contact { position: relative; isolation: isolate; width: 100%; min-height: 44px; padding: 0 .95rem; color: #ffab49; text-transform: uppercase; font-size: .75rem; letter-spacing: .065em; }
 .site-header .header-contact::before { content: ''; position: absolute; z-index: -1; inset: 2px 1px 8px; border: 1px solid currentColor; border-radius: 4px; transform: skewX(-17deg); }
 .site-header .header-contact::after { content: ''; position: absolute; left: calc(clamp(2.5rem, 6.6vw, 6rem) / -2); top: 14px; width: 1px; height: 16px; background: #7d8990; }
@@ -50,7 +50,7 @@ h2 { font-size: clamp(2.25rem, 4.45vw, 4.4rem); line-height: 1.01; text-wrap: in
   .site-nav { display: none; }
   .site-nav[data-open="true"] { grid-template-columns: 1fr; }
   .site-nav-links { display: grid; gap: .1rem; }
-  .site-nav-links a:first-child::after, .site-header .header-contact::after { display: none; }
+  .site-nav-links a[aria-current="location"]::after, .site-header .header-contact::after { display: none; }
   .site-header .header-contact { width: min(100%,11rem); }
 }
 
@@ -375,3 +375,31 @@ img.application-plate { object-fit: contain; object-position: right center; mask
   .color-under { display: none; }
   .model:hover .model-photo, .model:focus-within .model-photo { transform: none; }
 }
+
+/* Refinamento Exper: navegação contextual, tabela e aplicações. */
+.site-nav-links a[aria-current="location"] { color: var(--amber); }
+.configuration-dialog { overscroll-behavior: contain; max-height: 90dvh; overflow-y: auto; }
+.comparison-airfoil { bottom: 0; object-position: left bottom; }
+.comparison .table-scroll { border-radius: 6px; }
+.comparison table { border-collapse: collapse; }
+.comparison thead th { background: #14232c; color: #fff; padding: 1rem .8rem; }
+.comparison tbody tr:nth-child(even) { background: #17232b0d; }
+.comparison tbody tr:nth-child(odd) { background: #ffffff30; }
+.comparison tbody :is(th,td) { border: 0; border-bottom: 1px solid #17232b18; padding: .72rem .8rem; }
+.comparison tbody th { text-align: left; font-weight: 600; }
+.comparison .yes { color: #e66c13; }
+.application-controls { gap: .65rem; }
+.application-controls button { border: 0; background: none; }
+.application-controls button::before { display: none; }
+.application-controls button img { clip-path: polygon(12% 0,100% 0,88% 100%,0 100%); display: block; }
+.application-controls button::after { inset: 0; clip-path: polygon(12% 0,100% 0,88% 100%,0 100%); background: linear-gradient(transparent 48%,#08131cdd); }
+.application-controls button[aria-pressed="false"] img { filter: brightness(.82); }
+.application-controls button:hover img, .application-controls button[aria-pressed="true"] img { filter: brightness(1.08); }
+.application-controls button:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+@media(max-width:767px) { .application-controls button img,.application-controls button::after { clip-path: polygon(7% 0,100% 0,93% 100%,0 100%); } }
+
+/* Exper technology artwork */
+.lineup .model-stage:has(.technology-art)::before,
+.lineup .model-stage:has(.technology-art)::after { content: none; }
+.lineup .technology-art { position: relative; inset: auto; width: 100%; height: 100%; display: grid; place-items: center; background: none; overflow: visible; }
+.lineup .technology-art img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: none; }

@@ -6,6 +6,26 @@ import Contact from './Contact'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const line = (document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0) + window.innerHeight * .22
+        let current = ''
+        for (const [, href] of navigation) {
+          const section = document.getElementById(href.slice(1))
+          if (section && section.getBoundingClientRect().top <= line) current = href
+        }
+        setActive(current)
+      })
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
+  }, [])
   const toggle = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -37,7 +57,7 @@ export default function Header() {
       </button>
       <nav id="menu" className="site-nav" aria-label="Navegação principal" data-open={open}>
         <div className="site-nav-links">
-          {navigation.map(([label, href]) => <a key={href} href={href} onClick={navigate}>{label}</a>)}
+          {navigation.map(([label, href]) => <a key={href} href={href} aria-current={active === href ? "location" : undefined} onClick={navigate}>{label}</a>)}
         </div>
         <Contact className="button header-contact" onClick={() => {
           if (open) toggle.current?.focus()

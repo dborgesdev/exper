@@ -13,30 +13,8 @@ const summaries: Record<Configuration, string> = {
 }
 
 function TechnologyVisual({ name }: { name: Configuration }) {
-  return <div className={`technology-visual technology-visual-${name.toLowerCase()}`} role="img"
-    aria-label={name === 'Radio' ? 'Representação de ondas de rádio HT' : name === 'Hybrid'
-      ? 'Representação de rádio HT e Bluetooth integrados' : 'Representação de comunicação bidirecional entre dois capacetes'}>
-    {name === 'Radio' && <svg viewBox="0 0 320 210" aria-hidden="true">
-      <circle className="technology-glow" cx="160" cy="109" r="52" />
-      <path className="technology-wave" d="M108 56a74 74 0 0 0 0 106M212 56a74 74 0 0 1 0 106M82 31a109 109 0 0 0 0 156M238 31a109 109 0 0 1 0 156" />
-      <path className="technology-core" d="M160 157V83m0 0-18-18m18 18 18-18M145 157h30M152 119h16" />
-      <text x="160" y="195" textAnchor="middle">RÁDIO HT</text>
-    </svg>}
-    {name === 'Hybrid' && <svg viewBox="0 0 320 210" aria-hidden="true">
-      <circle className="technology-glow" cx="116" cy="103" r="48" /><circle className="technology-glow technology-glow-blue" cx="216" cy="103" r="48" />
-      <path className="technology-wave" d="M74 68a52 52 0 0 0 0 70m84-70a52 52 0 0 1 0 70" />
-      <path className="technology-core" d="M116 139V74m0 0-16-16m16 16 16-16M103 139h26" />
-      <path className="technology-core technology-blue" d="M215 64v82l28-23-55-42m0 42 55-42-28-17" />
-      <path className="technology-link" d="M160 102h12" />
-      <text x="116" y="190" textAnchor="middle">HT</text><text x="216" y="190" textAnchor="middle">BLUETOOTH</text>
-    </svg>}
-    {name === 'Connect' && <svg viewBox="0 0 320 210" aria-hidden="true">
-      <circle className="technology-glow" cx="77" cy="103" r="43" /><circle className="technology-glow" cx="243" cy="103" r="43" />
-      <circle className="technology-node" cx="77" cy="103" r="20" /><circle className="technology-node" cx="243" cy="103" r="20" />
-      <path className="technology-wave" d="M116 84q44-47 88 0m-88 37q44 47 88 0" />
-      <path className="technology-core" d="m195 77 9 7-12 5m-67 39-9-7 12-5" />
-      <text x="160" y="190" textAnchor="middle">FULL-DUPLEX</text>
-    </svg>}
+  return <div className="technology-visual technology-art">
+    <img src={`/images/tecnologia-${name.toLowerCase()}.webp`} alt="" width={760} height={520} loading="lazy" decoding="async" />
   </div>
 }
 
@@ -55,6 +33,24 @@ export default function Configurations() {
     if (!node) return
     if (selected && !node.open) node.showModal()
     if (!selected && node.open) node.close()
+  }, [selected])
+
+  useEffect(() => {
+    if (!selected) return
+    const y = window.scrollY
+    const body = document.body
+    const previous = { position: body.style.position, top: body.style.top, width: body.style.width, overflow: body.style.overflow, paddingRight: body.style.paddingRight }
+    const gap = window.innerWidth - document.documentElement.clientWidth
+    body.style.paddingRight = `${gap + parseFloat(getComputedStyle(body).paddingRight)}px`
+    Object.assign(body.style, { position: 'fixed', top: `-${y}px`, width: '100%', overflow: 'hidden' })
+    return () => {
+      Object.assign(body.style, previous)
+      const html = document.documentElement
+      const behavior = html.style.scrollBehavior
+      html.style.scrollBehavior = 'auto'
+      window.scrollTo(0, y)
+      html.style.scrollBehavior = behavior
+    }
   }, [selected])
 
   function close() { dialog.current?.close() }
