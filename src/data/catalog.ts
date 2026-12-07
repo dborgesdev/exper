@@ -10,16 +10,18 @@ export const models: Model[] = [
 
 type Feature = [label: string, radio: boolean | string, hybrid: boolean | string, connect: boolean | string]
 export const comparison: Feature[] = [
-  ['Rádio HT', true, true, true],
-  ['Bluetooth integrado', false, true, true],
+  ['Comunicação via rádio HT', true, true, true],
+  ['Bluetooth integrado à concha', false, true, true],
   ['Ligações telefônicas', false, true, true],
   ['Reprodução de músicas', false, true, true],
   ['Áudio para gravação de vídeos', false, true, true],
   ['Rádio e Bluetooth simultâneos', false, true, true],
-  ['Intercomunicação full-duplex', false, false, true],
-  ['Alcance entre capacetes', '—', '—', 'Até 800 m'],
+  ['Intercomunicação entre capacetes (full-duplex)', false, false, true],
+  ['Alcance da intercomunicação', '—', '—', 'Até 800 m'],
   ['Autonomia da bateria', '—', '4 h', '4 h'],
   ['Tempo aproximado de recarga', '—', '2 h', '2 h'],
+  ['Construção em fibra de vidro por infusão a vácuo', true, true, true],
+  ['Conchas com certificação acústica (75 a 2.000 Hz)', true, true, true],
 ]
 
 export const colors = [

@@ -18,6 +18,6 @@ export function colorMessage(name?: string) {
 }
 
 export const navigation = [
-  ['Configurações', '#configuracoes'], ['Tecnologia', '#tecnologia'], ['Cores', '#cores'],
-  ['Aplicações', '#aplicacoes'], ['Dúvidas', '#duvidas'],
+  ['Capacetes', '#configuracoes'], ['Tecnologia', '#tecnologia'], ['Aplicações', '#aplicacoes'],
+  ['A Exper', '#sobre'], ['FAQ', '#duvidas'],
 ] as const

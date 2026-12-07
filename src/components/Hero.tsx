@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import Contact from './Contact'
 
 export default function Hero() {
   const scene = useRef<HTMLElement>(null)
@@ -43,9 +42,9 @@ export default function Hero() {
     </picture>
     <div className="shell hero-grid">
       <div className="hero-copy">
-        <p className="eyebrow">CAPACETES PARA AVIAÇÃO EXPERIMENTAL E ESPORTIVA</p>
+        <p className="eyebrow">CAPACETES PARA AVIAÇÃO</p>
         <h1>Sua paixão<br className="hero-break" /> por voar. <span>Nossa tecnologia<br className="hero-break" /> em cada detalhe.</span></h1>
-        <p className="lead">Capacetes com três configurações de comunicação, construção em fibra de vidro por infusão a vácuo e opções exclusivas de acabamento.</p>
+        <p className="lead">Capacetes com comunicação de alto desempenho, conforto superior e enegnharia projetada para a aviação experimental e esportiva.</p>
       </div>
       <div className="hero-art">
         <div className="hero-orbits" aria-hidden="true" />
@@ -55,8 +54,7 @@ export default function Hero() {
         </div>
       </div>
       <div className="hero-actions flex flex-wrap gap-3">
-        <a href="#configuracoes" className="button button-amber">Conheça a linha Exper <span aria-hidden="true">↓</span></a>
-        <Contact className="button button-outline" />
+        <a href="#configuracoes" className="button button-amber">Conheça a linha Exper <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

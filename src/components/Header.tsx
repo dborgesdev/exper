@@ -42,7 +42,7 @@ export default function Header() {
         <Contact className="button header-contact" onClick={() => {
           if (open) toggle.current?.focus()
           setOpen(false)
-        }} />
+        }}>Fale conosco</Contact>
       </nav>
     </div>
   </header>

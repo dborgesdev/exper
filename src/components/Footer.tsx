@@ -11,6 +11,7 @@ export default function Footer() {
         <nav className="footer-links" aria-label="Navegação do rodapé">
           <p className="footer-label">Navegação</p>
           {navigation.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          <a href="#cores">Cores e acabamentos</a>
         </nav>
         <nav className="footer-links" aria-label="Linha Exper">
           <p className="footer-label">Linha Exper</p>
@@ -22,7 +23,10 @@ export default function Footer() {
           <a href={whatsApp()} target="_blank" rel="noopener noreferrer">WhatsApp <span>(11) 97897-4661</span></a>
         </div>
       </div>
-      <div className="credit"><a href="https://smartlocal.com.br" target="_blank" rel="noopener noreferrer">Desenvolvido por Douglas Borges - Smart Local</a></div>
+      <div className="footer-bottom">
+        <p>© {new Date().getFullYear()} Exper by Kasco. Todos os direitos reservados.</p>
+        <div className="credit"><a href="https://smartlocal.com.br" target="_blank" rel="noopener noreferrer">Desenvolvido por Douglas Borges - Smart Local</a></div>
+      </div>
     </div>
     <WhatsAppFloat />
   </footer>

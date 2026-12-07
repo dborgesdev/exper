@@ -5,8 +5,8 @@ export default function FAQ() {
     <div className="shell split">
       <div>
         <p className="eyebrow">DÚVIDAS FREQUENTES</p>
-        <h2>Antes de escolher.</h2>
-        <p className="lead">Encontre respostas sobre compatibilidade, autonomia e opções de acabamento.</p>
+        <h2>Perguntas e respostas.</h2>
+        <p className="lead">Reunimos as principais dúvidas sobre a linha Exper, suas tecnologias, aplicações e uso no dia a dia de voo.</p>
       </div>
       <div>{questions.map(([question, answer], index) => <details key={question} name="exper-faq" open={index === 0}>
         <summary>{question}<span aria-hidden="true" /></summary>
