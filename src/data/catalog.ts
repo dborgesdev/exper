@@ -1,12 +1,15 @@
 import type { Configuration } from '../lib/links'
 
-type Model = { name: Configuration; type: string; description: string; features: string[] }
+type Model = { name: Configuration; price: number; type: string; description: string; features: string[] }
 
 export const models: Model[] = [
-  { name: 'Radio', type: 'ESSENCIAL', description: 'Comunicação via rádio HT para quem busca uma configuração dedicada à fonia.', features: ['Conexão com rádio HT comum'] },
-  { name: 'Hybrid', type: 'HÍBRIDO', description: 'Rádio HT e Bluetooth integrado à concha. Faça ligações, ouça músicas e utilize o áudio do capacete em gravações de vídeo.', features: ['Rádio HT', 'Bluetooth integrado', 'Dois canais de áudio independentes'] },
-  { name: 'Connect', type: 'INTERCOMUNICAÇÃO', description: 'Todos os recursos do Hybrid, com intercomunicação direta entre dois capacetes, em full-duplex e com alcance de até 800 metros.', features: ['Rádio HT + Bluetooth', 'Intercomunicação sem celular', 'Conversação simultânea'] },
+  { name: 'Radio', price: 1379.76, type: 'ESSENCIAL', description: 'Comunicação via rádio HT para quem busca uma configuração dedicada à fonia.', features: ['Conexão com rádio HT comum'] },
+  { name: 'Hybrid', price: 1879.79, type: 'HÍBRIDO', description: 'Rádio HT e Bluetooth integrado à concha. Faça ligações, ouça músicas e utilize o áudio do capacete em gravações de vídeo.', features: ['Rádio HT', 'Bluetooth integrado', 'Dois canais de áudio independentes'] },
+  { name: 'Connect', price: 2199.77, type: 'INTERCOMUNICAÇÃO', description: 'Todos os recursos do Hybrid, com intercomunicação direta entre dois capacetes, em full-duplex e com alcance de até 800 metros.', features: ['Rádio HT + Bluetooth', 'Intercomunicação sem celular', 'Conversação simultânea'] },
 ]
+
+const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
+export const formatPrice = brl.format
 
 type Feature = [label: string, radio: boolean | string, hybrid: boolean | string, connect: boolean | string]
 export const comparison: Feature[] = [
@@ -34,4 +37,5 @@ export const colors = [
   { name: 'Vermelho fosco', image: 'vermelho-fosco', swatch: '#a32129' },
   { name: 'Vermelho brilhante', image: 'vermelho-brilhante', swatch: '#db2028' },
   { name: 'Azul metálico', image: 'azul-metalico', swatch: '#184878' },
+  { name: 'Verde', image: 'verde', swatch: '#179e08' },
 ] as const

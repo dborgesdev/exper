@@ -1,4 +1,4 @@
-import { instagram, navigation, whatsApp } from "../lib/links";
+import { displayPhone, instagram, navigation, whatsApp } from "../lib/links";
 import { models } from "../data/catalog";
 import Brand from "./Brand";
 import WhatsAppFloat from "./WhatsAppFloat";
@@ -34,7 +34,7 @@ export default function Footer() {
               Instagram <span>@experaviacao</span>
             </a>
             <a href={whatsApp()} target="_blank" rel="noopener noreferrer">
-              WhatsApp <span>(11) 99253-1344</span>
+              WhatsApp <span>{displayPhone}</span>
             </a>
           </div>
         </div>

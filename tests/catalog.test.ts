@@ -1,12 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { comparison, models } from "../src/data/catalog.ts";
+import { colors, comparison, formatPrice, models } from "../src/data/catalog.ts";
 
 test("três configurações têm nomes e ordem definidos", () => {
   assert.deepEqual(
     models.map((model) => model.name),
     ["Radio", "Hybrid", "Connect"],
   );
+});
+
+test("cada configuração tem seu preço em reais e o catálogo inclui o Verde", () => {
+  assert.deepEqual(
+    models.map(({ price }) => formatPrice(price).replace(/\s/g, " ")),
+    ["R$ 1.379,76", "R$ 1.879,79", "R$ 2.199,77"],
+  );
+  assert.equal(colors.find(({ name }) => name === "Verde")?.image, "verde");
 });
 
 test("intercomunicação e alcance pertencem exclusivamente ao Exper Connect", () => {
