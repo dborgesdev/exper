@@ -82,6 +82,23 @@ html { scroll-padding-top: 7.5rem; }
 .configuration-specs dd { color: #ffb25c; text-align: right; font-weight: 800; }
 .configuration-dialog .button { width: fit-content; }
 
+@media (forced-colors: none) {
+  .configuration-dialog { --dialog-thumb: #627687; --dialog-thumb-hover: #8194a4; }
+
+  @supports selector(::-webkit-scrollbar) {
+    .configuration-dialog::-webkit-scrollbar { width: 6px; background: transparent; }
+    .configuration-dialog::-webkit-scrollbar-track { background: transparent; }
+    .configuration-dialog::-webkit-scrollbar-thumb { background: var(--dialog-thumb); border-radius: 999px; }
+    .configuration-dialog::-webkit-scrollbar-thumb:hover { background: var(--dialog-thumb-hover); }
+    .configuration-dialog::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .configuration-dialog { scrollbar-width: thin; scrollbar-color: var(--dialog-thumb) transparent; }
+    .configuration-dialog:hover { scrollbar-color: var(--dialog-thumb-hover) transparent; }
+  }
+}
+
 /* Comparativo fiel à distribuição editorial e dados confirmados do cliente. */
 .comparison { padding-block: clamp(6rem, 9vw, 10rem) clamp(6rem, 9vw, 10rem); }
 .comparison-layout { width: min(calc(100% - var(--exper-layout-gutter) * 2), 94rem); grid-template-columns: minmax(16rem, 35%) minmax(0, 1fr); gap: clamp(2.5rem, 4vw, 5rem); align-items: start; }

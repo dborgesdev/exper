@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { comparison, models } from '../data/catalog'
+import { comparison, formatPrice, models } from '../data/catalog'
 import type { Configuration } from '../lib/links'
-import { configurationMessage } from '../lib/links'
+import { purchaseMessage } from '../lib/links'
 import Contact from './Contact'
 
 type Model = (typeof models)[number]
@@ -13,7 +13,7 @@ const summaries: Record<Configuration, string> = {
 }
 
 function TechnologyVisual({ name }: { name: Configuration }) {
-  return <div className="technology-visual technology-art">
+  return <div className="technology-visual technology-art grid-rows-[minmax(0,1fr)]">
     <img src={`/images/tecnologia-${name.toLowerCase()}.webp`} alt="" width={760} height={520} loading="lazy" decoding="async" />
   </div>
 }
@@ -70,8 +70,14 @@ export default function Configurations() {
             <p className="model-index"><strong>0{index + 1}</strong><span>{model.type}</span></p>
             <h3>Exper {model.name}</h3>
             <p>{summaries[model.name]}</p>
-            <button className="model-details-button" type="button" onClick={() => setSelected(model)}
-              aria-haspopup="dialog">Conhecer Exper {model.name} <span aria-hidden="true">↗</span></button>
+            <div className="mt-auto flex flex-col items-start pt-2">
+              <p><strong className="text-[1.375rem] text-white">{formatPrice(model.price)}</strong></p>
+              <button className="model-details-button mb-3 inline-flex items-center text-sm" type="button" onClick={() => setSelected(model)}
+                aria-haspopup="dialog">Conhecer Exper {model.name} <span aria-hidden="true">↗</span></button>
+              <Contact className="button button-amber px-3! text-sm" message={purchaseMessage(model.name)}>
+                Comprar pelo WhatsApp
+              </Contact>
+            </div>
           </div>
         </article>)}
       </div>
@@ -90,7 +96,10 @@ export default function Configurations() {
             <dd><FeatureValue value={values[models.findIndex(model => model.name === selected.name)]} /></dd>
           </div>)}
         </dl>
-        <Contact message={configurationMessage(selected.name)}>Fale sobre o Exper {selected.name}</Contact>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <p className="text-xl font-extrabold">{formatPrice(selected.price)}</p>
+          <Contact message={purchaseMessage(selected.name)}>Comprar pelo WhatsApp</Contact>
+        </div>
       </div>}
     </dialog>
   </section>

@@ -218,9 +218,14 @@ h2 { font-size: clamp(2.25rem, 4.45vw, 4.4rem); line-height: 1.01; text-wrap: in
 .color-stage::after { content: ''; position: absolute; z-index: -1; inset: 76% 0 -2%; background: radial-gradient(ellipse at 34% 32%,#ffad68a0,transparent 44%), radial-gradient(ellipse at 69% 35%,#a7cde99e,transparent 41%), linear-gradient(transparent,#2637435c,transparent); transform: scaleY(.57); }
 .color-stage img { filter: drop-shadow(0 .9rem 1rem #03060abe); transform: scale(1.18); }
 .color-front { animation-duration: 300ms; }
+
+@media (768px <= width < 1024px) {
+  .color-stage { width: 100%; }
+  .color-stage img { transform: scale(1.07); }
+}
 .color-under { position: absolute; inset: 0; animation: color-out 300ms ease both; }
 @keyframes color-out { from { opacity: 1; } to { opacity: 0; } }
-.swatches { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; margin: .85rem 0; }
+.swatches { gap: .55rem; margin: .85rem 0; }
 .swatches button { min-width: 0; padding: .1rem .25rem .6rem; flex-direction: column; justify-content: flex-end; gap: 0; text-align: center; border: 1px solid #536573; border-radius: .6rem; color: #f8f7f4; background: #09151e; }
 .swatches button img { width: min(100%,7.25rem); height: auto; margin-block: -.25rem -.15rem; }
 .swatches button span { width: auto; height: auto; border: 0; border-radius: 0; }

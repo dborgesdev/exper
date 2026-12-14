@@ -128,7 +128,7 @@ tbody tr:nth-child(odd) { background: #fafaf7; }
 .color-front { position: absolute; inset: 0; animation: color-in 250ms ease both; }
 @keyframes color-in { from { opacity: 0; } to { opacity: 1; } }
 .color-status { margin-top: 1.35rem; }
-.swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .85rem 0 1.5rem; }
+.swatches { display: grid; gap: .5rem; margin: .85rem 0 1.5rem; }
 .swatches button { min-height: 44px; display: flex; align-items: center; gap: .5rem; text-align: left; padding: .35rem .48rem; background: #f7f8f5; border: 2px solid transparent; font-size: .855rem; font-weight: 720; transition: border-color 180ms; }
 .swatches button:hover, .swatches button[aria-pressed="true"] { border-color: var(--ink); }
 .swatches span { flex: none; width: 1.02rem; height: 1.02rem; border: 1px solid #5c676e; border-radius: 50%; }

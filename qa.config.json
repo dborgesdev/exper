@@ -1,4 +1,5 @@
 {
+  "requirements": { "tailwind": true, "credit": true, "whatsapp": true },
   "blueprints": {
     "/@1440x900": "docs/visual/01-hero-linha-desktop.png"
   },
@@ -7,7 +8,7 @@
     "url": "https://smartlocal.com.br/"
   },
   "whatsapp": {
-    "phone": "5511978974661",
+    "phone": "5511992531344",
     "message": "Olá! Conheci os capacetes Exper pelo site e gostaria de saber mais sobre as configurações disponíveis."
   },
   "assertions": [
