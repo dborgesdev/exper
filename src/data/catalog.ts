@@ -34,6 +34,8 @@ export const colors = [
   { name: 'Laranja', image: 'laranja', swatch: '#f27021' },
   { name: 'Preto fosco', image: 'preto-fosco', swatch: '#3b3b3b' },
   { name: 'Preto brilhante', image: 'preto-brilhante', swatch: '#111' },
+  { name: 'Grafite fosco', image: 'grafite-fosco', swatch: '#4b4c50' },
+  { name: 'Grafite brilhante', image: 'grafite-brilhante', swatch: '#373b41' },
   { name: 'Vermelho fosco', image: 'vermelho-fosco', swatch: '#a32129' },
   { name: 'Vermelho brilhante', image: 'vermelho-brilhante', swatch: '#db2028' },
   { name: 'Azul metálico', image: 'azul-metalico', swatch: '#184878' },

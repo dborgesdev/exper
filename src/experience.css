@@ -225,7 +225,12 @@ h2 { font-size: clamp(2.25rem, 4.45vw, 4.4rem); line-height: 1.01; text-wrap: in
 }
 .color-under { position: absolute; inset: 0; animation: color-out 300ms ease both; }
 @keyframes color-out { from { opacity: 1; } to { opacity: 0; } }
-.swatches { gap: .55rem; margin: .85rem 0; }
+.swatches {
+  --swatch-gap: .55rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6rem, calc((100% - 3 * var(--swatch-gap)) / 4))), 1fr));
+  gap: var(--swatch-gap);
+  margin: .85rem 0;
+}
 .swatches button { min-width: 0; padding: .1rem .25rem .6rem; flex-direction: column; justify-content: flex-end; gap: 0; text-align: center; border: 1px solid #536573; border-radius: .6rem; color: #f8f7f4; background: #09151e; }
 .swatches button img { width: min(100%,7.25rem); height: auto; margin-block: -.25rem -.15rem; }
 .swatches button span { width: auto; height: auto; border: 0; border-radius: 0; }
