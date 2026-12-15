@@ -33,7 +33,7 @@ export default function Colors() {
 
   return <section className="section dark colors-section" id="cores">
     <div className="shell split items-center">
-      <div className="color-stage" style={{ '--product-tone': displayed.swatch } as CSSProperties}>
+      <div className="color-stage pointer-events-none" style={{ '--product-tone': displayed.swatch } as CSSProperties}>
         {previous !== displayed && <img key={`previous-${displayed.image}`} className="color-under"
           src={profile(previous)} alt="" width="760" height="760" loading="lazy" />}
         <img key={displayed.image} className="color-front" src={profile(displayed)}
@@ -43,11 +43,11 @@ export default function Colors() {
         <p className="eyebrow">PERSONALIZAÇÃO</p>
         <h2>Seu voo. <span className="highlight">Seu estilo.</span></h2>
         <p className="lead">Escolha entre diferentes cores e acabamentos da linha Exper. Pinturas especiais também podem ser avaliadas sob consulta.</p>
-        <div className="swatches grid-cols-3 min-[480px]:grid-cols-4 lg:grid-cols-5" role="group" aria-label="Cores dos capacetes">
+        <div className="swatches auto-rows-fr" role="group" aria-label="Cores dos capacetes">
           {colors.map(color => <button key={color.image} type="button" onClick={() => void select(color)}
             aria-pressed={color === selected}>
             <img src={profile(color, true)} width="200" height="200" loading="lazy" alt="" />
-            <span className="lg:flex lg:min-h-9 lg:items-center">{color.name}</span>
+            <span className="flex min-h-9 items-center">{color.name}</span>
           </button>)}
         </div>
         <div className="color-actions">
